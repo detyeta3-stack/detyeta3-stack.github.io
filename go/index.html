@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>UpNow — Google Play</title>
+  <meta name="description" content="Download UpNow mission alarm clock on Google Play. 18 wake-up missions in 12 languages." />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --border: #24324d;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #0ea5e9;
+      --accent-text: #04131d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: radial-gradient(circle at 50% 0%, #162544 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: rgba(19, 28, 49, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
+    }
+    .logo-wrap {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 18px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(14, 165, 233, 0.08));
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+    .cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      color: var(--accent-text);
+      font-size: 16px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 10px 28px rgba(14, 165, 233, 0.32);
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .cta:active { transform: scale(0.98); filter: brightness(0.95); }
+    .hint {
+      margin-top: 16px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .secondary {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.35);
+      padding-bottom: 1px;
+    }
+    .footer {
+      margin-top: 22px;
+      font-size: 11.5px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo-wrap" aria-hidden="true">
+      <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="13" r="8"></circle>
+        <path d="M12 9v4l2.5 1.5"></path>
+        <path d="M5 3 2 6"></path>
+        <path d="m22 6-3-3"></path>
+        <path d="M6.38 18.7 4 21"></path>
+        <path d="M17.64 18.67 20 21"></path>
+      </svg>
+    </div>
+    <h1 id="title">UpNow Alarm</h1>
+    <p class="subtitle" id="subtitle">Barcode, Math, Shake &amp; Step Counter missions to help you wake up on time.</p>
+    <div class="meta" id="meta">18 Wake-Up Missions &bull; 12 Languages</div>
+    <a id="cta" class="cta" href="https://play.google.com/store/apps/details?id=com.aistudio.endlessrunner.xytrqw">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M3.609 1.814L13.792 12 3.61 22.186a1.978 1.978 0 0 1-.61-1.43V3.244c0-.55.224-1.055.609-1.43zm11.24 11.241l2.313 2.314-10.3 5.918 7.987-8.232zm3.268-1.914l2.89 1.66a1.1 1.1 0 0 1 0 1.908l-2.89 1.66-2.55-2.614 2.55-2.614zM6.862 2.713l10.3 5.918-2.313 2.314-7.987-8.232z"/>
+      </svg>
+      <span id="ctaText">Open in Google Play</span>
+    </a>
+    <p class="hint" id="hint">If Google Play doesn't open, tap ⋯ at top right → Open in Browser.</p>
+    <a id="webLink" class="secondary" href="https://play.google.com/store/apps/details?id=com.aistudio.endlessrunner.xytrqw" target="_blank" rel="noopener">Open Web Store Page</a>
+    <div class="footer">Google Play &bull; Android &bull; &copy; 2026 UpNow</div>
+  </main>
+
+  <script>
+    (function () {
+      var PKG = "com.aistudio.endlessrunner.xytrqw";
+      var params = new URLSearchParams(window.location.search);
+      var sourceMap = { ig: "instagram", tt: "tiktok", yt: "youtube", x: "x" };
+      var rawSrc = (params.get("s") || params.get("utm_source") || "social").toLowerCase().trim();
+      var src = sourceMap[rawSrc] || rawSrc.replace(/[^a-z0-9_-]/g, "") || "social";
+
+      var playWebUrl =
+        "https://play.google.com/store/apps/details?id=" + PKG +
+        "&utm_source=" + encodeURIComponent(src) + "&utm_medium=bio";
+      var referrer = encodeURIComponent("utm_source=" + src + "&utm_medium=bio");
+      var intentUrl =
+        "intent://details?id=" + PKG +
+        "&referrer=" + referrer +
+        "#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=" +
+        encodeURIComponent(playWebUrl) + ";end";
+
+      var i18n = {
+        tr: {
+          title: "UpNow Alarm",
+          subtitle: "Barkod, Matematik, Sallama ve Adım Sayar görevleriyle zamanında uyanın.",
+          meta: "18 Uyanma Görevi • 12 Dil",
+          cta: "Google Play'de Aç",
+          hint: "Açılmazsa sağ üstteki ⋯ menüsünden Tarayıcıda Aç'a dokunun.",
+          web: "Web Mağaza Sayfasını Aç"
+        },
+        en: {
+          title: "UpNow Alarm",
+          subtitle: "Barcode, Math, Shake & Step Counter missions to help you wake up on time.",
+          meta: "18 Wake-Up Missions • 12 Languages",
+          cta: "Open in Google Play",
+          hint: "If Google Play doesn't open, tap ⋯ at top right → Open in Browser.",
+          web: "Open Web Store Page"
+        },
+        es: {
+          title: "UpNow Alarma",
+          subtitle: "Misiones de código de barras, matemáticas, agitar y pasos para despertar a tiempo.",
+          meta: "18 Misiones • 12 Idiomas",
+          cta: "Abrir en Google Play",
+          hint: "Si no se abre, toca ⋯ arriba a la derecha → Abrir en el navegador.",
+          web: "Abrir página web de la tienda"
+        },
+        de: {
+          title: "UpNow Wecker",
+          subtitle: "Barcode-, Mathe-, Schüttel- und Schritt-Missionen für pünktliches Aufstehen.",
+          meta: "18 Aufwach-Missionen • 12 Sprachen",
+          cta: "In Google Play öffnen",
+          hint: "Falls sich der Store nicht öffnet, tippe oben rechts auf ⋯ → Im Browser öffnen.",
+          web: "Webseite im Store öffnen"
+        },
+        fr: {
+          title: "UpNow Réveil",
+          subtitle: "Missions code-barres, maths, secousses et pas pour vous réveiller à l'heure.",
+          meta: "18 Missions • 12 Langues",
+          cta: "Ouvrir dans Google Play",
+          hint: "Si la boutique ne s'ouvre pas, appuyez sur ⋯ en haut à droite → Ouvrir dans le navigateur.",
+          web: "Ouvrir la page web"
+        },
+        pt: {
+          title: "UpNow Alarme",
+          subtitle: "Missões de código de barras, matemática, sacudir e passos para acordar na hora.",
+          meta: "18 Missões • 12 Idiomas",
+          cta: "Abrir no Google Play",
+          hint: "Se não abrir, toque em ⋯ no canto superior direito → Abrir no navegador.",
+          web: "Abrir página web da loja"
+        },
+        it: {
+          title: "UpNow Sveglia",
+          subtitle: "Missioni con codice a barre, matematica, scuoti e passi per svegliarti in orario.",
+          meta: "18 Missioni • 12 Lingue",
+          cta: "Apri su Google Play",
+          hint: "Se non si apre, tocca ⋯ in alto a destra → Apri nel browser.",
+          web: "Apri pagina web dello store"
+        },
+        ar: {
+          title: "UpNow منبه",
+          subtitle: "مهام الباركود والرياضيات والهز وعدّاد الخطوات للاستيقاظ في الوقت المحدد.",
+          meta: "18 مهمة للاستيقاظ • 12 لغة",
+          cta: "فتح في Google Play",
+          hint: "إذا لم يفتح المتجر، اضغط على ⋯ أعلى الشاشة ← فتح في المتصفح.",
+          web: "فتح صفحة المتجر على الويب"
+        },
+        hi: {
+          title: "UpNow अलार्म",
+          subtitle: "समय पर जागने के लिए बारकोड, गणित, शेक और स्टेप काउंटर मिशन।",
+          meta: "18 वेक-अप मिशन • 12 भाषाएँ",
+          cta: "Google Play में खोलें",
+          hint: "अगर Play Store न खुले, तो ऊपर दाईं ओर ⋯ दबाएँ → ब्राउज़र में खोलें।",
+          web: "वेब स्टोर पेज खोलें"
+        },
+        ja: {
+          title: "UpNow アラーム",
+          subtitle: "バーコード・計算・シェイク・歩数カウントのミッションで時間通りに起床。",
+          meta: "18の起床ミッション • 12言語",
+          cta: "Google Play で開く",
+          hint: "開かない場合は右上の ⋯ → ブラウザで開く をタップしてください。",
+          web: "Webストアページを開く"
+        },
+        ru: {
+          title: "UpNow Будильник",
+          subtitle: "Задания со штрихкодом, математикой, встряхиванием и шагами для подъёма вовремя.",
+          meta: "18 заданий • 12 языков",
+          cta: "Открыть в Google Play",
+          hint: "Если магазин не открывается, нажмите ⋯ справа сверху → Открыть в браузере.",
+          web: "Открыть веб-страницу"
+        },
+        zh: {
+          title: "UpNow 闹钟",
+          subtitle: "扫码、数学、摇一摇和计步任务，帮助您按时起床。",
+          meta: "18项唤醒任务 • 12种语言",
+          cta: "在 Google Play 中打开",
+          hint: "如果未打开，请点击右上角 ⋯ → 在浏览器中打开。",
+          web: "打开网页商店"
+        }
+      };
+
+      var langCode = ((navigator.language || "en").slice(0, 2)).toLowerCase();
+      var t = i18n[langCode] || i18n.en;
+      document.documentElement.lang = i18n[langCode] ? langCode : "en";
+      if (langCode === "ar") {
+        document.documentElement.dir = "rtl";
+      }
+      document.title = t.title + " — Google Play";
+      document.getElementById("title").textContent = t.title;
+      document.getElementById("subtitle").textContent = t.subtitle;
+      document.getElementById("meta").textContent = t.meta;
+      document.getElementById("ctaText").textContent = t.cta;
+      document.getElementById("hint").textContent = t.hint;
+      document.getElementById("webLink").textContent = t.web;
+
+      var ua = navigator.userAgent || "";
+      var isInApp = /Instagram|FBAN|FBAV|BytedanceWebview|musical_ly|TikTok|Line\/|MicroMessenger/i.test(ua);
+      var isAndroid = /Android/i.test(ua);
+
+      var ctaEl = document.getElementById("cta");
+      var webEl = document.getElementById("webLink");
+      ctaEl.href = isAndroid ? intentUrl : playWebUrl;
+      webEl.href = playWebUrl;
+
+      if (!isInApp) {
+        setTimeout(function () {
+          window.location.replace(isAndroid ? intentUrl : playWebUrl);
+        }, 150);
+      }
+    })();
+  </script>
+</body>
+</html>
