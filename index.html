@@ -1,20 +1,266 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>UpNow - Akıllı Çalar Saat</title>
-    <style>
-        body { font-family: -apple-system, sans-serif; background: #0f172a; color: white; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; text-align: center; }
-        .card { background: #1e293b; padding: 40px; border-radius: 20px; border: 1px solid #334155; }
-        h1 { margin: 0 0 10px 0; color: #38bdf8; }
-        p { color: #94a3b8; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1120" />
+  <title>UpNow — Mission Alarm Clock</title>
+  <meta name="description" content="UpNow is a smart mission alarm clock for Android with 18 wake-up missions in 12 languages." />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --border: #24324d;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #0ea5e9;
+      --accent-text: #04131d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background: radial-gradient(circle at 50% 0%, #162544 0%, var(--bg) 60%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+    }
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: rgba(19, 28, 49, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 36px 26px;
+      text-align: center;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
+    }
+    .logo-wrap {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 20px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(14, 165, 233, 0.08));
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    h1 {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+    .pill {
+      font-size: 12.5px;
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      color: var(--accent-text);
+      font-size: 16px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 10px 28px rgba(14, 165, 233, 0.32);
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .cta:active { transform: scale(0.98); filter: brightness(0.95); }
+    .links {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      font-size: 13px;
+    }
+    .links a {
+      color: #93c5fd;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(147, 197, 253, 0.35);
+      padding-bottom: 1px;
+    }
+    .footer {
+      margin-top: 24px;
+      font-size: 12px;
+      color: #64748b;
+    }
+  </style>
 </head>
 <body>
-    <div class="card">
-        <h1>UpNow</h1>
-        <p>Akıllı ve Görevli Çalar Saat Uygulaması</p>
-        <p><small>© 2026 UpNow Team. Tüm hakları saklıdır.</small></p>
+  <main class="card">
+    <div class="logo-wrap" aria-hidden="true">
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="13" r="8"></circle>
+        <path d="M12 9v4l2.5 1.5"></path>
+        <path d="M5 3 2 6"></path>
+        <path d="m22 6-3-3"></path>
+        <path d="M6.38 18.7 4 21"></path>
+        <path d="M17.64 18.67 20 21"></path>
+      </svg>
     </div>
+    <h1 id="title">UpNow</h1>
+    <p class="subtitle" id="subtitle">Mission-based alarm clock for Android. Complete a wake-up mission to turn off the alarm.</p>
+    <div class="pills" id="pills">
+      <span class="pill" id="p1">Barcode Scan</span>
+      <span class="pill" id="p2">Math &amp; Logic</span>
+      <span class="pill" id="p3">Shake Mission</span>
+      <span class="pill" id="p4">Step Counter</span>
+      <span class="pill" id="p5">18 Missions &bull; 12 Languages</span>
+    </div>
+    <a id="cta" class="cta" href="https://play.google.com/store/apps/details?id=com.aistudio.endlessrunner.xytrqw&amp;utm_source=developer_site&amp;utm_medium=web">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M3.609 1.814L13.792 12 3.61 22.186a1.978 1.978 0 0 1-.61-1.43V3.244c0-.55.224-1.055.609-1.43zm11.24 11.241l2.313 2.314-10.3 5.918 7.987-8.232zm3.268-1.914l2.89 1.66a1.1 1.1 0 0 1 0 1.908l-2.89 1.66-2.55-2.614 2.55-2.614zM6.862 2.713l10.3 5.918-2.313 2.314-7.987-8.232z"/>
+      </svg>
+      <span id="ctaText">Get it on Google Play</span>
+    </a>
+    <div class="links">
+      <a id="webLink" href="https://play.google.com/store/apps/details?id=com.aistudio.endlessrunner.xytrqw&amp;utm_source=developer_site&amp;utm_medium=web" target="_blank" rel="noopener">Google Play Web</a>
+      <a id="privacyLink" href="https://sites.google.com/view/upnow-yetoz/ana-sayfa" target="_blank" rel="noopener">Privacy Policy</a>
+    </div>
+    <div class="footer">&copy; 2026 UpNow Team</div>
+  </main>
+
+  <script>
+    (function () {
+      var PKG = "com.aistudio.endlessrunner.xytrqw";
+      var playWebUrl =
+        "https://play.google.com/store/apps/details?id=" + PKG +
+        "&utm_source=developer_site&utm_medium=web";
+      var referrer = encodeURIComponent("utm_source=developer_site&utm_medium=web");
+      var intentUrl =
+        "intent://details?id=" + PKG +
+        "&referrer=" + referrer +
+        "#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=" +
+        encodeURIComponent(playWebUrl) + ";end";
+
+      var i18n = {
+        tr: {
+          title: "UpNow",
+          subtitle: "Android için görev tabanlı akıllı çalar saat. Alarmı susturmak için bir uyanma görevini tamamlayın.",
+          p1: "Barkod Tarama", p2: "Matematik", p3: "Sallama", p4: "Adım Sayar", p5: "18 Görev • 12 Dil",
+          cta: "Google Play'den İndir", web: "Google Play Web", privacy: "Gizlilik Politikası"
+        },
+        en: {
+          title: "UpNow",
+          subtitle: "Mission-based alarm clock for Android. Complete a wake-up mission to turn off the alarm.",
+          p1: "Barcode Scan", p2: "Math & Logic", p3: "Shake Mission", p4: "Step Counter", p5: "18 Missions • 12 Languages",
+          cta: "Get it on Google Play", web: "Google Play Web", privacy: "Privacy Policy"
+        },
+        es: {
+          title: "UpNow",
+          subtitle: "Alarma con misiones para Android. Completa una misión para apagar la alarma.",
+          p1: "Código de barras", p2: "Matemáticas", p3: "Agitar", p4: "Pasos", p5: "18 Misiones • 12 Idiomas",
+          cta: "Disponible en Google Play", web: "Google Play Web", privacy: "Política de privacidad"
+        },
+        de: {
+          title: "UpNow",
+          subtitle: "Missions-Wecker für Android. Schließe eine Aufgabe ab, um den Wecker auszuschalten.",
+          p1: "Barcode-Scan", p2: "Mathe", p3: "Schütteln", p4: "Schrittzähler", p5: "18 Missionen • 12 Sprachen",
+          cta: "Bei Google Play herunterladen", web: "Google Play Web", privacy: "Datenschutz"
+        },
+        fr: {
+          title: "UpNow",
+          subtitle: "Réveil à missions pour Android. Terminez une mission pour arrêter l'alarme.",
+          p1: "Code-barres", p2: "Maths", p3: "Secouer", p4: "Podomètre", p5: "18 Missions • 12 Langues",
+          cta: "Disponible sur Google Play", web: "Google Play Web", privacy: "Confidentialité"
+        },
+        pt: {
+          title: "UpNow",
+          subtitle: "Despertador com missões para Android. Complete uma missão para desligar o alarme.",
+          p1: "Código de barras", p2: "Matemática", p3: "Sacudir", p4: "Passos", p5: "18 Missões • 12 Idiomas",
+          cta: "Baixar no Google Play", web: "Google Play Web", privacy: "Privacidade"
+        },
+        it: {
+          title: "UpNow",
+          subtitle: "Sveglia a missioni per Android. Completa una missione per spegnere la sveglia.",
+          p1: "Codice a barre", p2: "Matematica", p3: "Scuoti", p4: "Contapassi", p5: "18 Missioni • 12 Lingue",
+          cta: "Disponibile su Google Play", web: "Google Play Web", privacy: "Privacy"
+        },
+        ar: {
+          title: "UpNow",
+          subtitle: "منبه مهام ذكي لأندرويد. أكمل مهمة الاستيقاظ لإيقاف المنبه.",
+          p1: "مسح الباركود", p2: "رياضيات", p3: "هز الهاتف", p4: "عدّاد الخطوات", p5: "18 مهمة • 12 لغة",
+          cta: "احصل عليه من Google Play", web: "صفحة المتجر", privacy: "سياسة الخصوصية"
+        },
+        hi: {
+          title: "UpNow",
+          subtitle: "Android के लिए मिशन-आधारित अलार्म घड़ी। अलार्म बंद करने के लिए एक मिशन पूरा करें।",
+          p1: "बारकोड स्कैन", p2: "गणित", p3: "शेक मिशन", p4: "स्टेप काउंटर", p5: "18 मिशन • 12 भाषाएँ",
+          cta: "Google Play पर पाएँ", web: "Google Play वेब", privacy: "गोपनीयता नीति"
+        },
+        ja: {
+          title: "UpNow",
+          subtitle: "Android向けミッション型目覚ましアプリ。ミッションを完了してアラームを停止します。",
+          p1: "バーコード", p2: "計算", p3: "シェイク", p4: "歩数計", p5: "18ミッション • 12言語",
+          cta: "Google Play で手に入れよう", web: "Google Play ウェブ", privacy: "プライバシーポリシー"
+        },
+        ru: {
+          title: "UpNow",
+          subtitle: "Будильник с заданиями для Android. Выполните миссию, чтобы выключить сигнал.",
+          p1: "Штрихкод", p2: "Математика", p3: "Встряхивание", p4: "Шагомер", p5: "18 заданий • 12 языков",
+          cta: "Скачать в Google Play", web: "Google Play Веб", privacy: "Конфиденциальность"
+        },
+        zh: {
+          title: "UpNow",
+          subtitle: "适用于 Android 的任务闹钟应用。完成唤醒任务后才能关闭闹钟。",
+          p1: "扫码", p2: "数学", p3: "摇一摇", p4: "计步器", p5: "18项任务 • 12种语言",
+          cta: "前往 Google Play 下载", web: "Google Play 网页版", privacy: "隐私政策"
+        }
+      };
+
+      var langCode = ((navigator.language || "en").slice(0, 2)).toLowerCase();
+      var t = i18n[langCode] || i18n.en;
+      document.documentElement.lang = i18n[langCode] ? langCode : "en";
+      if (langCode === "ar") {
+        document.documentElement.dir = "rtl";
+      }
+      document.title = t.title + " — " + t.subtitle.split(".")[0];
+      document.getElementById("title").textContent = t.title;
+      document.getElementById("subtitle").textContent = t.subtitle;
+      document.getElementById("p1").textContent = t.p1;
+      document.getElementById("p2").textContent = t.p2;
+      document.getElementById("p3").textContent = t.p3;
+      document.getElementById("p4").textContent = t.p4;
+      document.getElementById("p5").textContent = t.p5;
+      document.getElementById("ctaText").textContent = t.cta;
+      document.getElementById("webLink").textContent = t.web;
+      document.getElementById("privacyLink").textContent = t.privacy;
+
+      var isAndroid = /Android/i.test(navigator.userAgent || "");
+      document.getElementById("cta").href = isAndroid ? intentUrl : playWebUrl;
+      document.getElementById("webLink").href = playWebUrl;
+    })();
+  </script>
 </body>
 </html>
